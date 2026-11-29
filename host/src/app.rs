@@ -19,6 +19,7 @@ use crate::device::{self, Device, Link};
 use crate::macros;
 use crate::media::{self, NowPlaying};
 use crate::mixer::{self, Button, Hit, Layout, Rect, View};
+use crate::natale::{self, Natale};
 use crate::render::{self, Canvas, Fonts, KeyVisual, Rgb, Style};
 use crate::theme::{self, Theme};
 use crate::widgets;
@@ -310,6 +311,7 @@ pub struct App {
     /// Cambio di finestra arrivato durante un tocco, applicato al rilascio.
     pending_window: Option<String>,
     tx: Sender<Event>,
+    natale: Natale,
 }
 
 impl App {
@@ -353,7 +355,9 @@ impl App {
             pending_window: None,
             tx,
             cfg,
+            natale: Natale::default(),
         };
+        app.natale.reload(&app.cfg.christmas);
         app.reset_states();
         app.check_icons();
         Ok(app)
@@ -374,6 +378,12 @@ pub fn preview(cfg_path: &Path, dir: &Path) -> Result<()> {
         }
         app.render_all();
         let (w, h) = (app.canvas.w, app.canvas.h);
+        // Qualche secondo di nevicata, per vedere le decorazioni anche nell'anteprima.
+        for _ in 0..260 {
+            app.natale.next_frame_now();
+            app.natale.step(w, h);
+        }
+        app.natale_paint();
         let mut out = format!("P6\n{w} {h}\n255\n").into_bytes();
         for px in app.canvas.rgb565(0, 0, w, h).chunks(2) {
             let v = u16::from_be_bytes([px[0], px[1]]);
@@ -609,7 +619,8 @@ impl App {
         }
 
         loop {
-            match rx.recv_timeout(Duration::from_millis(100)) {
+            let wait = if self.natale.active() && self.backlight { 40 } else { 100 };
+            match rx.recv_timeout(Duration::from_millis(wait)) {
                 Ok(Event::Disconnected) => return Ok(()),
                 Ok(Event::Hello) => {}
                 Ok(Event::Action(a)) => self.run_action(&mut dev, &a)?,
@@ -666,13 +677,14 @@ impl App {
         let now = Instant::now();
         if now >= self.next_file_check {
             let (cfg_changed, scheme_changed) = self.check_files();
+            let natale_changed = self.natale.reload(&self.cfg.christmas);
             if cfg_changed {
                 let d = &self.cfg.device;
                 dev.madctl(device::madctl(d.rotation, d.bgr))?;
                 dev.invert(d.invert)?;
                 dev.language(crate::i18n::english())?;
             }
-            if cfg_changed || scheme_changed {
+            if cfg_changed || scheme_changed || natale_changed {
                 self.full_redraw(dev)?;
             } else if self.check_claude() {
                 for i in self.widgets_of(&[Widget::ClaudeLimits]) {
@@ -704,6 +716,12 @@ impl App {
             // Orologi e tempo all'azzeramento dei limiti di Claude cambiano ogni minuto.
             for i in self.widgets_of(&[Widget::Clock, Widget::ClaudeLimits]) {
                 self.widget_blit(dev, i, false)?;
+            }
+        }
+        // La neve si muove solo a schermo acceso e senza dita sopra, per non rallentare i tocchi.
+        if self.backlight && self.touch.is_none() && self.natale.step(self.canvas.w, self.canvas.h) {
+            for r in self.natale_paint() {
+                dev.blit(r.x, r.y, r.w, r.h, &self.canvas.rgb565(r.x, r.y, r.w, r.h))?;
             }
         }
         // Il ping tiene viva la connessione e porta con sé il livello della batteria.
@@ -822,12 +840,29 @@ impl App {
             self.render_dots();
         }
         self.render_bar();
+        self.natale_paint();
+    }
+
+    /// Aggiorna le decorazioni sul canvas e dice quali parti dello schermo sono cambiate.
+    fn natale_paint(&mut self) -> Vec<Rect> {
+        let keys: Vec<Rect> = if self.mixer_cfg().is_some() {
+            Vec::new()
+        } else {
+            let owners = self.owners();
+            (0..self.grid.slots())
+                .filter(|&i| owners[i] == i && self.page_keys().get(i).is_some_and(|k| !k.is_empty()))
+                .map(|i| self.slot_area(i))
+                .collect()
+        };
+        let layer = self.natale.layer(self.canvas.w, self.canvas.h, &keys, self.cfg.layout.radius);
+        natale::swap(&mut self.canvas, layer)
     }
 
     fn render_bar(&mut self) {
         let (pct, charging) = self.battery();
-        let page = self.cfg.pages.get(self.page).map(|p| p.name.as_str()).unwrap_or_default();
-        let info = bar::Info { page, clock: &self.clock, battery: pct, charging, link: Some(self.link) };
+        let name = self.cfg.pages.get(self.page).map(|p| p.name.as_str()).unwrap_or_default();
+        let page = self.natale.title(name);
+        let info = bar::Info { page: &page, clock: &self.clock, battery: pct, charging, link: Some(self.link) };
         bar::draw(&mut self.canvas, &self.fonts, &self.theme, &self.cfg.bar, config::bar_height(&self.cfg), &info);
     }
 

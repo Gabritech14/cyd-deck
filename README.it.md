@@ -38,6 +38,36 @@ host/       la parte sul PC: programma in background che comanda il deck, più l
 Windows e macOS per ora non ci sono. Se li vuoi apri una issue e raccontami per cosa lo useresti:
 mi aiuta a capire da dove partire.
 
+> [!WARNING]
+> **Speciale natalizio: sperimentale!** 🎄 Sei sul ramo `christmas`. È un extra di stagione, provato su una
+> sola scheda per una sola serata. Può avere bug, e l'animazione usa più traffico Wi-Fi, quindi la
+> **batteria si scarica prima** (quanto, non è stato misurato). Per l'uso di tutti i giorni prendi la
+> [versione stabile](https://github.com/Gabritech14/cyd-deck/releases/latest).
+
+## 🎄 Speciale natalizio
+
+Neve che cade, cappucci di neve sui tasti, lucine, conto alla rovescia e Babbo Natale su un piccolo
+scavatore che spala la neve. Non serve riflashare: disegna tutto il programma sul PC.
+
+<p align="center"><img src="media/christmas.png" alt="CYD Deck con lo speciale natalizio" width="640"></p>
+
+Scarica l'AppImage dalla
+[pre-release di Natale](https://github.com/Gabritech14/cyd-deck/releases/tag/v0.3.2-christmas-beta)
+(include anche l'indicatore batteria in beta), poi aggiungi a `~/.config/cyd-deck/config.toml`:
+
+```toml
+[christmas]
+enabled = true
+flakes = 16        # 0-80, meno = meno batteria
+fps = 8            # 1-15
+lights = true
+snow_pile = true
+digger = true
+countdown = true
+```
+
+Per tornare indietro: `enabled = false`, oppure rilancia la versione stabile.
+
 ## Cosa serve
 
 Passo per passo, con le foto: **[guida al montaggio](guide/montaggio.md)** ([PDF](guide/CYD-Deck-guida-montaggio.pdf)).

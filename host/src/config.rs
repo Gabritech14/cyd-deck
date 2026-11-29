@@ -14,6 +14,7 @@ pub struct Config {
     /// Guida rapida già vista nell'editor.
     pub intro_done: bool,
     pub theme: ThemeCfg,
+    pub christmas: Christmas,
     pub device: Device,
     pub touch: Touch,
     pub layout: Layout,
@@ -62,6 +63,29 @@ pub struct ThemeCfg {
 impl Default for ThemeCfg {
     fn default() -> Self {
         Self { style: "auto".into(), accent: "#ffb878".into(), light: false }
+    }
+}
+
+/// Speciale natalizio (sperimentale): neve, lucine e uno scavatore sullo schermo del deck.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Christmas {
+    pub enabled: bool,
+    /// Fiocchi sullo schermo (0..=80) e fotogrammi al secondo (1..=15): più alti, più batteria.
+    pub flakes: usize,
+    pub fps: u32,
+    pub lights: bool,
+    /// La neve si accumula in fondo allo schermo.
+    pub snow_pile: bool,
+    /// Uno scavatore passa a spalarla quando è alta.
+    pub digger: bool,
+    /// Giorni che mancano a Natale, accanto al nome della pagina.
+    pub countdown: bool,
+}
+
+impl Default for Christmas {
+    fn default() -> Self {
+        Self { enabled: false, flakes: 16, fps: 8, lights: true, snow_pile: true, digger: true, countdown: true }
     }
 }
 

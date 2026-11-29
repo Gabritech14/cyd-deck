@@ -12,11 +12,13 @@ pub struct Canvas {
     pub w: u32,
     pub h: u32,
     px: Vec<Rgb>,
+    /// Decorazioni sovrapposte solo in uscita verso la scheda (vuoto = nessuna).
+    pub layer: Vec<Option<Rgb>>,
 }
 
 impl Canvas {
     pub fn new(w: u32, h: u32) -> Self {
-        Self { w, h, px: vec![[0.0; 3]; (w * h) as usize] }
+        Self { w, h, px: vec![[0.0; 3]; (w * h) as usize], layer: Vec::new() }
     }
 
     pub fn fill(&mut self, c: Rgb) {
@@ -100,7 +102,8 @@ impl Canvas {
         let mut out = Vec::with_capacity((w * h * 2) as usize);
         for yy in y..y + h {
             for xx in x..x + w {
-                let [r, g, b] = self.px[(yy * self.w + xx) as usize];
+                let i = (yy * self.w + xx) as usize;
+                let [r, g, b] = self.layer.get(i).copied().flatten().unwrap_or(self.px[i]);
                 let q = |v: f32, max: f32| (v.clamp(0.0, 1.0) * max + 0.5) as u16;
                 let v = (q(r, 31.0) << 11) | (q(g, 63.0) << 5) | q(b, 31.0);
                 out.extend_from_slice(&v.to_be_bytes());

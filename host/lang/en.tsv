@@ -701,3 +701,6 @@ Il programma in background non è attivo: è lui che comanda il deck.	The backgr
 Avvia ora	Start it now
 Avvia sempre all'accesso (e metti CYD Deck nel menu delle app)	Always start at login (and add CYD Deck to the app menu)
 Su Hyprland aggiungi anche a hyprland.conf: exec-once = {} run	On Hyprland also add this to hyprland.conf: exec-once = {} run
+speciale natalizio acceso (sperimentale)	Christmas special on (experimental)
+{} · Buon Natale!	{} · Merry Christmas!
+{} · {} gg a Natale	{} · {}d to Christmas

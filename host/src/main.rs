@@ -14,6 +14,7 @@ mod install;
 mod macros;
 mod media;
 mod mixer;
+mod natale;
 mod presets;
 mod printer;
 mod render;

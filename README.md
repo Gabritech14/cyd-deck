@@ -37,6 +37,36 @@ host/       the desktop side: background app that drives the deck, plus a graphi
 from). Windows and macOS aren't supported yet. If you want them, open an issue and tell me what you'd use it
 for, it helps me decide what to do first.
 
+> [!WARNING]
+> **Christmas special: experimental!** 🎄 You are on the `christmas` branch. It's a seasonal extra, tested
+> on one board only for one evening. It may have bugs, and the animation uses more Wi-Fi traffic, so the
+> **battery drains faster** (how much hasn't been measured). For everyday use take the
+> [stable release](https://github.com/Gabritech14/cyd-deck/releases/latest).
+
+## 🎄 Christmas special
+
+Falling snow, snow caps on the keys, blinking lights, a countdown to Christmas and Santa driving a tiny
+digger that clears the snow. No reflash needed: everything is drawn by the desktop app.
+
+<p align="center"><img src="media/christmas.png" alt="CYD Deck with the Christmas special" width="640"></p>
+
+Download the AppImage from the
+[Christmas pre-release](https://github.com/Gabritech14/cyd-deck/releases/tag/v0.3.2-christmas-beta)
+(it also includes the beta battery indicator), then add this to `~/.config/cyd-deck/config.toml`:
+
+```toml
+[christmas]
+enabled = true
+flakes = 16        # 0-80, fewer = less battery
+fps = 8            # 1-15
+lights = true
+snow_pile = true
+digger = true
+countdown = true
+```
+
+To go back: `enabled = false`, or just run the stable version again.
+
 ## What you need
 
 Step by step, with photos: **[assembly guide](guide/assembly.md)** ([PDF](guide/CYD-Deck-assembly-guide.pdf)).
