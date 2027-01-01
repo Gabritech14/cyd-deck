@@ -51,6 +51,20 @@ Step by step, with photos: **[assembly guide](guide/assembly.md)** ([PDF](guide/
 
 ## Getting it running
 
+**Everything in one command.** Plug the board in over USB and run this as your own user (no `sudo`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
+```
+
+[The script](install.sh) downloads the latest desktop app to `~/.local/bin/cyd-deck`, adds it to the app menu and to
+login (on Hyprland too, with one line in its config and a copy of the previous one), flashes the board and starts the
+deck. It asks before flashing and before touching the Hyprland config. If you don't have access to the USB port it
+adds a rule in `/etc/udev/rules.d/` (this part needs your password). Run it again to update: your config and the
+board's Wi-Fi settings stay. Options: `... | bash -s -- --help`.
+
+If you'd rather do it by hand:
+
 **1. Flash the firmware.** The easy way is the **[web flasher](https://gabritech14.github.io/cyd-deck/)**:
 plug the board in, open the page in Chrome or Edge, click install. Nothing to set up.
 
