@@ -7,8 +7,12 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "firmware/cyd-deck-fw.bin",
+          "path": "firmware/cyd-deck-boot.bin",
           "offset": 0
+        },
+        {
+          "path": "firmware/cyd-deck-app.bin",
+          "offset": 65536
         }
       ]
     }
