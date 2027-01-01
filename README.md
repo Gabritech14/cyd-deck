@@ -51,20 +51,6 @@ Step by step, with photos: **[assembly guide](guide/assembly.md)** ([PDF](guide/
 
 ## Getting it running
 
-**Everything in one command.** Plug the board in over USB and run this as your own user (no `sudo`):
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
-```
-
-[The script](install.sh) downloads the latest desktop app to `~/.local/bin/cyd-deck`, adds it to the app menu and to
-login (on Hyprland too, with one line in its config and a copy of the previous one), flashes the board and starts the
-deck. It asks before flashing and before touching the Hyprland config. If you don't have access to the USB port it
-adds a rule in `/etc/udev/rules.d/` (this part needs your password). Run it again to update: your config and the
-board's Wi-Fi settings stay. Options: `... | bash -s -- --help`.
-
-If you'd rather do it by hand:
-
 **1. Flash the firmware.** The easy way is the **[web flasher](https://gabritech14.github.io/cyd-deck/)**:
 plug the board in, open the page in Chrome or Edge, click install. Nothing to set up.
 
@@ -111,6 +97,23 @@ Hyprland doesn't read the standard autostart folder: add `exec-once = ~/.cargo/b
 (or the path of the AppImage followed by `run`) to your `hyprland.conf`.
 I prefer that to a systemd service: apps launched from the deck inherit the Hyprland environment and
 don't die when the background app restarts.
+
+### Everything in one command (alpha)
+
+> ⚠️ **Alpha, experimental, not tested on a real board.** So far it has only been tried with an emulated ESP32-S3.
+> To play it safe follow the steps above. If you try it, open an issue and tell me how it went.
+
+Plug the board in over USB and run this as your own user (no `sudo`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
+```
+
+[The script](install.sh) downloads the latest desktop app to `~/.local/bin/cyd-deck`, adds it to the app menu and to
+login (on Hyprland too, with one line in its config and a copy of the previous one), flashes the board and starts the
+deck. It asks before flashing and before touching the Hyprland config. If you don't have access to the USB port it
+adds a rule in `/etc/udev/rules.d/` (this part needs your password). Run it again to update: your config and the
+board's Wi-Fi settings stay. Options: `... | bash -s -- --help`.
 
 ## The editor
 

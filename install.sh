@@ -2,6 +2,8 @@
 # Installa CYD Deck con un solo comando: firmware sulla scheda e programma sul PC (Linux x86_64).
 # Installs CYD Deck in one go: firmware on the board and desktop app on the PC (Linux x86_64).
 #
+# ALPHA, EXPERIMENTAL: not tested on a real board yet / non ancora testato su una scheda vera.
+#
 #   curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
 #
 # Opzioni / options:  ... | bash -s -- --help
@@ -285,6 +287,7 @@ main() {
     command -v "$c" >/dev/null || die "manca il comando $c: installalo e riprova" "missing command $c: install it and try again"
   done
 
+  warn "ALPHA, sperimentale: non ancora testato su una scheda vera" "ALPHA, experimental: not tested on a real board yet"
   WORK=$(mktemp -d)
   trap cleanup EXIT
   trap 'exit 130' INT TERM

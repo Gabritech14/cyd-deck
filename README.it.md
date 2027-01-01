@@ -52,20 +52,6 @@ Passo per passo, con le foto: **[guida al montaggio](guide/montaggio.md)** ([PDF
 
 ## Per partire
 
-**Tutto con un comando.** Collega la scheda via USB e lancia, con il tuo utente (senza `sudo`):
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
-```
-
-[Lo script](install.sh) scarica l'ultima versione del programma in `~/.local/bin/cyd-deck`, lo mette nel menu delle
-app e all'avvio (anche su Hyprland, con una riga nella sua config e una copia di quella di prima), flasha la scheda
-e fa partire il deck. Chiede prima di flashare e di toccare la config di Hyprland. Se ti manca il permesso per la
-porta USB aggiunge una regola in `/etc/udev/rules.d/` (qui serve la password). Rilancialo per aggiornare: config e
-Wi-Fi della scheda restano. Opzioni: `... | bash -s -- --help`.
-
-Se preferisci fare a mano:
-
 **1. Flash del firmware.** Il modo più semplice è il **[web flasher](https://gabritech14.github.io/cyd-deck/)**:
 collega la scheda, apri la pagina in Chrome o Edge, clicca installa. Niente da configurare.
 
@@ -112,6 +98,23 @@ Hyprland non legge la cartella standard dell'avvio automatico: aggiungi `exec-on
 (o il percorso dell'AppImage seguito da `run`) al tuo `hyprland.conf`.
 Lo preferisco a un servizio systemd: le app aperte dal deck ereditano l'ambiente di Hyprland e non si
 chiudono se il programma si riavvia.
+
+### Tutto con un comando (alpha)
+
+> ⚠️ **Alpha, sperimentale, non testato su una scheda vera.** Finora è stato provato solo con un ESP32-S3 emulato.
+> Se vuoi andare sul sicuro segui i passaggi qui sopra. Se lo provi, racconta com'è andata in una issue.
+
+Collega la scheda via USB e lancia, con il tuo utente (senza `sudo`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Gabritech14/cyd-deck/main/install.sh | bash
+```
+
+[Lo script](install.sh) scarica l'ultima versione del programma in `~/.local/bin/cyd-deck`, lo mette nel menu delle
+app e all'avvio (anche su Hyprland, con una riga nella sua config e una copia di quella di prima), flasha la scheda
+e fa partire il deck. Chiede prima di flashare e di toccare la config di Hyprland. Se ti manca il permesso per la
+porta USB aggiunge una regola in `/etc/udev/rules.d/` (qui serve la password). Rilancialo per aggiornare: config e
+Wi-Fi della scheda restano. Opzioni: `... | bash -s -- --help`.
 
 ## L'editor
 
